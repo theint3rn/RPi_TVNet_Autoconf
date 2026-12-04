@@ -147,3 +147,7 @@ ip rule; ip route show table 52
 - **Setup is stuck at "exit node not available":** check the exit node is online and approved, and that `EXIT_NODE` matches its name.
 - **The TVNet network doesn't show up:** check `WIFI_COUNTRY`. Some 5 GHz channels aren't allowed in some countries; try `WIFI_BAND=2.4`.
 - **To run setup again:** `sudo rm /var/lib/tvnet/setup-done && sudo systemctl enable --now tvnet-firstboot`, or run `sudo /usr/local/sbin/tvnet-setup.sh` directly.
+
+## License
+
+[GNU General Public License v3.0](LICENSE). Copyright (C) 2026 theint3rn.
