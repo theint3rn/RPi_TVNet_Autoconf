@@ -197,8 +197,7 @@ validate_config() {
   fi
 
   # wlan0 can take a moment to appear on first boot.
-  local i
-  for i in $(seq 1 30); do [[ -d "/sys/class/net/$WLAN_IF" ]] && break; sleep 2; done
+  for _ in $(seq 1 30); do [[ -d "/sys/class/net/$WLAN_IF" ]] && break; sleep 2; done
   [[ -d "/sys/class/net/$WLAN_IF" ]] || fatal "Wireless interface '$WLAN_IF' not found."
 }
 
