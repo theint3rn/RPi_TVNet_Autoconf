@@ -1,0 +1,4 @@
+# Local secrets — never commit
+tvnet.conf
+ssh-keys
+*.tvnet.bak

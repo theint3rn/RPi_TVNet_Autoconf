@@ -1,0 +1,24 @@
+# Runs tvnet-setup.sh at boot until it succeeds once.
+# Installed by prepare-sd.sh (rootfs mode) or install-firstboot.sh (cloud-init mode).
+[Unit]
+Description=TVNet first-boot setup (access point routed via Tailscale)
+Wants=network-online.target
+After=network-online.target time-sync.target
+ConditionPathExists=!/var/lib/tvnet/setup-done
+# Retry forever (network / exit node may take a while to show up).
+StartLimitIntervalSec=0
+
+[Service]
+# Type=exec so boot (multi-user.target) is not held up while setup runs.
+Type=exec
+ExecStart=/usr/local/sbin/tvnet-setup.sh
+Restart=on-failure
+RestartSec=60
+# Exit code 3 = configuration error; retrying would not help.
+RestartPreventExitStatus=3
+TimeoutStartSec=infinity
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=multi-user.target

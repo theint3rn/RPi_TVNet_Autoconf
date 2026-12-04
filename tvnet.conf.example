@@ -1,0 +1,54 @@
+# Copy to tvnet.conf and edit, then run prepare-sd.sh to put it on the SD card.
+# Every value is optional; anything left out uses the default shown.
+# This file holds secrets: it is deleted from the boot partition once setup succeeds.
+
+# --- Wi-Fi access point ---
+TVNET_SSID="TVNet"
+TVNET_PASS=""              # 8-63 chars. Empty = generated; written to tvnet/TVNet-wifi-password.txt on the boot partition
+WIFI_COUNTRY="US"          # your two-letter country code (sets legal channels/power)
+WIFI_BAND="2.4"            # 2.4 (best range/compat) or 5 (faster; Pi 3B+/4/5 only)
+#WIFI_CHANNEL=6
+
+# --- Interfaces ---
+WLAN_IF="wlan0"            # becomes the TVNet access point
+UPLINK_IF="eth0"           # Pi's own internet connection (must NOT be wlan0)
+
+# --- TVNet addressing ---
+TVNET_ADDR="192.168.50.1"
+TVNET_PREFIX="24"
+TVNET_SUBNET="192.168.50.0/24"
+DHCP_START="192.168.50.100"
+DHCP_END="192.168.50.200"
+DHCP_LEASE="12h"
+DNS_UPSTREAMS="1.1.1.1 9.9.9.9"   # or "100.100.100.100" to use your tailnet's DNS
+
+# --- Tailscale ---
+# Needed for headless setup. It is wiped from the Pi after setup. Either:
+#  * an auth key (tskey-auth-...): Admin console > Settings > Keys, reusable or one-off,
+#    NOT ephemeral. Auth keys expire after at most 90 days, so flash and boot before then.
+#  * an OAuth client secret (tskey-client-...) with the "auth_keys" write scope and tag:tvnet.
+#    It never expires, so the same card/config keeps working.
+TS_AUTHKEY=""
+# The Pi logs in as a tagged device, so its Tailscale login never expires.
+# Your tailnet policy must allow it:  "tagOwners": { "tag:tvnet": ["autogroup:admin"] }
+# Set to "" to log in as yourself instead (then disable key expiry in the admin console).
+TS_TAGS="tag:tvnet"
+#TS_HOSTNAME="tvnet-pi"    # default: the Pi's hostname
+EXIT_NODE=""               # tailnet name or 100.x IP. Empty = first online exit node
+EXIT_NODE_WAIT=1800        # seconds to wait for the exit node before retrying the whole setup
+
+# --- SSH access ---
+# Public keys in the "ssh-keys" file (next to prepare-sd.sh) are added to SSH_USER's
+# ~/.ssh/authorized_keys. You can reach the Pi over the tailnet: ssh <user>@<TS_HOSTNAME>
+ENABLE_SSH="true"            # install + enable OpenSSH (false = leave as the image has it)
+TAILSCALE_SSH="false"        # also enable Tailscale SSH (logins authorised by your tailnet policy)
+SSH_USER=""                  # empty = the image's first user (e.g. from Imager); created if missing
+SSH_DISABLE_PASSWORD="false" # true = key-only OpenSSH (only applied if at least one key was installed)
+
+# --- Unattended upgrades ---
+AUTO_REBOOT="true"
+AUTO_REBOOT_TIME="04:00"
+
+# --- First-boot behaviour ---
+#INTERNET_CHECK_URL="http://deb.debian.org/debian/"
+TIME_SYNC_WAIT=600         # seconds to wait for NTP (the Pi has no clock battery)
