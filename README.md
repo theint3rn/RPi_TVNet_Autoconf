@@ -1,5 +1,7 @@
 # TVNet: headless Raspberry Pi Wi-Fi access point routed through Tailscale
 
+[![License: GPL v3](https://img.shields.io/github/license/theint3rn/RPi_TVNet_Autoconf)](LICENSE)
+
 Flash an SD card, add your settings, and boot the Pi. On first boot it waits for internet, then sets itself up as a Wi-Fi network called **TVNet**. Everything devices on TVNet send goes through a **Tailscale exit node**. You don't need a keyboard, screen or SSH.
 
 ```
